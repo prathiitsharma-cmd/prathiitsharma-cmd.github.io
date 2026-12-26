@@ -62,7 +62,7 @@
   function heroIntro() {
     if (!hasGsap || reduceMotion) return;
     gsap.from(".ht-word", { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.1, delay: 0.25 });
-    gsap.from(".hero-row > *, .glyph-row, .logos, .annot", { opacity: 0, y: 18, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.55 });
+    gsap.from(".hero-lede, .hero-row > *, .glyph-row, .logos, .annot", { opacity: 0, y: 18, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.55 });
   }
 
   // ---------- modes + annotations ----------

@@ -562,3 +562,14 @@ a.pill-red:hover { background: var(--paper-hi); color: var(--ink); }
 /* ---------- icon badge in wins ---------- */
 .badge-icon svg { width: 100%; height: 100%; }
 @media (max-width: 560px) { .stats dd { font-size: 17px; } .stats div { padding: 8px 9px; } }
+
+/* ---------- hero lede: who I am + what I'm after ---------- */
+.hero-lede { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin: 4px auto 18px; text-align: center; font: 600 clamp(15px, 1.5vw, 20px)/1.3 var(--f-body); font-stretch: 105%; color: var(--ink-2); }
+.hero-lede b { color: var(--ink); font-weight: 800; }
+.hero-lede .sep { color: var(--red); font-weight: 900; }
+.avail { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; padding: 7px 14px; border-radius: 999px; background: var(--ink); color: var(--paper-hi); font: 700 12.5px var(--f-body); font-stretch: 112%; letter-spacing: .05em; text-transform: uppercase; transition: background .2s; }
+.avail:hover { background: var(--red); }
+.avail i { width: 8px; height: 8px; border-radius: 50%; background: #3ccf6e; box-shadow: 0 0 0 0 rgba(60,207,110,.6); animation: availPulse 2s infinite; }
+@keyframes availPulse { 70% { box-shadow: 0 0 0 7px rgba(60,207,110,0); } 100% { box-shadow: 0 0 0 0 rgba(60,207,110,0); } }
+@media (prefers-reduced-motion: reduce) { .avail i { animation: none; } }
+@media (max-width: 860px) { .hero-lede { margin: 0 auto 14px; } .hero-lede .sep { display: none; } .hero-lede b { flex-basis: 100%; } }
