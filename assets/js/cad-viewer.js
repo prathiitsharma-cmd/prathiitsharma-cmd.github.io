@@ -20,7 +20,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
-    camera.position.set(3.3, 1.9, 3.5);
+    var Z = opts.zoom || 1;
+    camera.position.set(3.3 * Z, 1.9 * Z, 3.5 * Z);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6a60, 0.6));
     var key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(3, 5, 4); scene.add(key);

@@ -117,13 +117,13 @@ a.pill-red:hover { background: var(--paper-hi); color: var(--ink); }
 .hero { position: relative; padding: 96px var(--gutter) 40px; min-height: 100svh; display: flex; flex-direction: column; }
 .hero-head { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 58vh; }
 .hero-title {
-  position: relative; z-index: 1; text-align: center;
+  position: relative; z-index: 2; text-align: center;
   font-family: var(--f-display); font-weight: 900; font-stretch: 125%;
   font-size: clamp(54px, 13.6vw, 236px); line-height: 0.84; letter-spacing: -0.035em; text-transform: uppercase;
 }
 .ht-line { display: block; overflow: hidden; padding: 0.02em 0; }
 .ht-word { display: inline-block; }
-#scene { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(80vh, 76vw); height: min(80vh, 76vw); transform: translate(-50%, -48%); pointer-events: none; mix-blend-mode: difference; }
+#scene { position: absolute; z-index: 0; left: 50%; top: 50%; width: min(80vh, 76vw); height: min(80vh, 76vw); transform: translate(-50%, -48%); pointer-events: none; }
 .annot {
   position: absolute; z-index: 3; right: 6%; bottom: 2%;
   display: flex; align-items: flex-end; gap: 6px; max-width: 250px;
@@ -531,3 +531,34 @@ a.pill-red:hover { background: var(--paper-hi); color: var(--ink); }
   .process li::after { display: none; }
 }
 .viewer .cad-canvas { position: absolute; inset: 0; }
+
+/* ---------- project filter ---------- */
+.pfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.pf { font: 700 12px var(--f-body); font-stretch: 112%; letter-spacing: .06em; text-transform: uppercase; padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.pf i { font-style: normal; margin-right: 6px; color: var(--red); }
+.pf:hover { background: var(--paper-hi); }
+.pf.on { background: var(--ink); color: var(--paper-hi); }
+.card.is-hidden, .mini.is-hidden { display: none; }
+.pf-empty { display: none; font: 700 22px var(--f-hand); color: var(--ink-2); margin: 0 0 20px; }
+.pf-empty.show { display: block; }
+
+/* ---------- my role line ---------- */
+.card-text p.role { margin-top: 12px; font-size: 14.5px; color: rgba(244,243,239,.9); }
+.role span { display: inline-block; margin-right: 8px; font: 600 10.5px var(--f-mono); letter-spacing: .1em; color: var(--red); }
+
+/* ---------- spinnable model inside the leaf vacuum card ---------- */
+.mini-viewer { position: relative; height: 340px; border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, #f4f3ef 0%, #dcdad3 100%); cursor: grab; }
+.mini-viewer:active { cursor: grabbing; }
+.mini-viewer .cad-canvas { position: absolute; inset: 0; }
+.mv-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .4s; }
+.mini-viewer.cad-ready .mv-poster { opacity: 0; pointer-events: none; }
+.mini-viewer .viewer-loading { color: var(--ink); }
+.mini-viewer.cad-ready .viewer-loading { opacity: 0; pointer-events: none; }
+.mv-hint { position: absolute; left: 12px; top: 10px; z-index: 2; font-size: 10.5px; color: var(--ink-2); pointer-events: none; }
+.mv-btn { position: absolute; right: 10px; bottom: 10px; z-index: 2; font: 700 11px var(--f-body); font-stretch: 112%; letter-spacing: .06em; text-transform: uppercase; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--paper-hi); color: var(--ink); cursor: pointer; }
+.mv-btn[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+@media (max-width: 860px) { .mini-viewer { height: 280px; } .pf { padding: 8px 12px; font-size: 11px; } }
+
+/* ---------- icon badge in wins ---------- */
+.badge-icon svg { width: 100%; height: 100%; }
+@media (max-width: 560px) { .stats dd { font-size: 17px; } .stats div { padding: 8px 9px; } }

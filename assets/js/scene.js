@@ -149,9 +149,8 @@
   var uniforms = {
     uTime: { value: 0 }, uW: { value: new THREE.Vector4(1, 0, 0, 0) }, uScatter: { value: 0 },
     uOpacity: { value: 0 }, uPixel: { value: renderer.getPixelRatio() }, uSize: { value: small ? 28 : 34 },
-    // drawn in near-white + cyan and composited with CSS mix-blend-mode: difference,
-    // so dots read as ink on paper and as light on the black headline (red on paper = cyan complement)
-    uInk: { value: new THREE.Color(0xfafaf7) }, uRed: { value: new THREE.Color(0x09c8d1) }
+    // blueprint blue with a few red accent dots, drawn behind the headline at reduced strength
+    uInk: { value: new THREE.Color(0x3d6db5) }, uRed: { value: new THREE.Color(0xe3241b) }, uFaint: { value: 0.55 }
   };
 
   var mat = new THREE.ShaderMaterial({
@@ -174,13 +173,13 @@
       "}"
     ].join("\n"),
     fragmentShader: [
-      "uniform float uOpacity; uniform vec3 uInk; uniform vec3 uRed;",
+      "uniform float uOpacity; uniform vec3 uInk; uniform vec3 uRed; uniform float uFaint;",
       "varying float vSeed; varying float vDepth;",
       "void main(){",
       "  float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;",
       "  float a = smoothstep(0.5, 0.38, d);",
       "  vec3 col = vSeed > 0.92 ? uRed : uInk;",
-      "  gl_FragColor = vec4(col, a * uOpacity * (1.0 - vDepth * 0.25));",
+      "  gl_FragColor = vec4(col, a * uOpacity * uFaint * (1.0 - vDepth * 0.25));",
       "}"
     ].join("\n")
   });

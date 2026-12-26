@@ -42,17 +42,16 @@
   alignTear(); window.addEventListener("resize", alignTear); window.addEventListener("load", alignTear);
 
   // ---------- loader ----------
-  var loader = $("#loader"), pct = $("#loaderPct"), start = performance.now(), minT = reduceMotion ? 200 : 1300, loaded = false;
-  window.addEventListener("load", function () { loaded = true; });
-  setTimeout(function () { loaded = true; }, 5000);
+  // the loader is a 0.4 s flourish, not a wait: the page keeps loading behind it
+  var loader = $("#loader"), pct = $("#loaderPct"), start = performance.now(), minT = 400;
   (function step(now) {
-    var p = Math.min(1, (now - start) / minT); if (!loaded) p = Math.min(p, 0.92);
+    var p = Math.min(1, (now - start) / minT);
     var v = Math.round((1 - Math.pow(1 - p, 3)) * 100);
     pct.textContent = ("00" + v).slice(-3);
-    if (p < 1 || !loaded) requestAnimationFrame(step); else setTimeout(done, 200);
+    if (p < 1) requestAnimationFrame(step); else done();
   })(start);
   var finished = false;
-  setTimeout(function () { done(); }, 6500); // fallback if animation frames are throttled (background tab)
+  setTimeout(function () { done(); }, minT + 100); // fallback if animation frames are throttled (background tab)
   function done() {
     if (finished) return; finished = true;
     loader.classList.add("done"); document.body.classList.remove("is-loading");
@@ -160,7 +159,32 @@
   }
 })();
 
-/* ---------- Design studio: lazy-load the 3D viewer ---------- */
+/* ---------- Project filter ---------- */
+(function () {
+  var btns = document.querySelectorAll(".pf");
+  if (!btns.length) return;
+  var items = document.querySelectorAll(".stack .card, .minis .mini");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.f;
+      btns.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      items.forEach(function (el) {
+        var show = f === "all" || (" " + (el.dataset.cat || "") + " ").indexOf(" " + f + " ") > -1;
+        el.classList.toggle("is-hidden", !show);
+        if (show) el.classList.add("in");
+      });
+      var minis = document.querySelectorAll(".minis .mini:not(.is-hidden)").length;
+      var mt = document.querySelector(".more-title"); if (mt) mt.style.display = minis ? "" : "none";
+      window.dispatchEvent(new Event("resize"));
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      // a new set of cards: keep the filter bar in view
+      var bar = document.querySelector(".pfilter");
+      if (bar && bar.getBoundingClientRect().top < 0) window.scrollTo({ top: window.scrollY + bar.getBoundingClientRect().top - 90, behavior: "smooth" });
+    });
+  });
+})();
+
+/* ---------- Leaf vacuum card: lazy-load the spinnable model ---------- */
 (function () {
   var host = document.getElementById("cadViewer");
   if (!host) return;
@@ -169,20 +193,18 @@
     if (started) return;
     if (!window.CadViewer || !window.THREE || !THREE.GLTFLoader || !THREE.OrbitControls) { setTimeout(start, 200); return; }
     started = true;
-    var v = window.CadViewer(host, { src: host.dataset.src, autoRotate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches });
-    window.__cad = v;
-    var views = host.querySelectorAll("[data-view]");
-    views.forEach(function (b) { b.addEventListener("click", function () { views.forEach(function (x) { x.classList.toggle("on", x === b); }); v.view(b.dataset.view); }); });
-    var ex = document.getElementById("explode");
-    ex.addEventListener("input", function () { v.setExplode(ex.value / 100); });
-    var sec = document.getElementById("sectionBtn");
-    sec.addEventListener("click", function () { var on = sec.getAttribute("aria-pressed") !== "true"; sec.setAttribute("aria-pressed", on); v.setSection(on); });
-    var spin = document.getElementById("spinBtn");
-    spin.addEventListener("click", function () { var on = spin.getAttribute("aria-pressed") !== "true"; spin.setAttribute("aria-pressed", on); v.setAutoRotate(on); });
-    host.addEventListener("pointerdown", function () { spin.setAttribute("aria-pressed", "false"); });
+    var v = window.CadViewer(host, { src: host.dataset.src, zoom: 0.8, autoRotate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    var ex = document.getElementById("explodeBtn"), cur = 0;
+    if (ex) ex.addEventListener("click", function () {
+      var on = ex.getAttribute("aria-pressed") !== "true";
+      ex.setAttribute("aria-pressed", on ? "true" : "false");
+      var target = on ? 1 : 0;
+      if (window.gsap) { var o = { v: cur }; gsap.to(o, { v: target, duration: 0.8, ease: "power2.inOut", onUpdate: function () { cur = o.v; v.setExplode(cur); } }); }
+      else { cur = target; v.setExplode(cur); }
+    });
   }
   if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { start(); io.disconnect(); } }, { rootMargin: "600px 0px" });
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { start(); io.disconnect(); } }, { rootMargin: "400px 0px" });
     io.observe(host);
   } else window.addEventListener("load", start);
 })();
